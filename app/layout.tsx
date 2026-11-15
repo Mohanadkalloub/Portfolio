@@ -12,7 +12,7 @@ const barlow = Barlow({
 export const metadata: Metadata = {
   title: "Mohanad Kalloub",
   description:
-    "Mohanad Kalloub — Full Stack Developer (React, Next.js, Node.js) based in Gaza, building AI-powered products, with operations, procurement, logistics and data management experience in humanitarian emergency response. Available for remote and local opportunities.",
+    "Mohanad Kalloub — Full Stack Developer (React, Next.js, Node.js) based in Gaza, building AI-powered web and mobile products with a strong eye for design. Available for remote opportunities.",
   icons: {
     icon: "/favicon.ico",
   },

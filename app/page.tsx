@@ -4,13 +4,10 @@ import { useState, type ReactNode } from "react";
 
 const FULL_NAME = "Mohanad Kalloub";
 const EMAIL = "kalloubmohanad1@gmail.com";
-const PHONE_DISPLAY = "+972-595372607";
-const WHATSAPP = "https://wa.me/972595372607";
 const CALENDLY = "https://calendly.com/mohanadkalloub";
 const GITHUB = "https://github.com/Mohanadkalloub";
 const LINKEDIN = "https://www.linkedin.com/in/mohanadkalloub/";
 const RESUME_SOFTWARE = "/Mohanad-Kalloub-CV.pdf";
-const RESUME_OPERATIONS = "/Mohanad-Kalloub-CV-Operations.pdf";
 const HERO_PHOTO = "/images/01.png";
 const ABOUT_PHOTO = "/images/01.png";
 
@@ -37,8 +34,8 @@ const services = [
     body: "Real-time features over WebSockets, multi-provider payments with Stripe and PayPal, and Docker with GitHub Actions CI/CD to AWS.",
   },
   {
-    title: "Operations & logistics",
-    body: "Procurement, logistics and data management for humanitarian emergency response in Gaza. That covers suppliers and quotations, deliveries, inventory, field data and reporting.",
+    title: "Product & UI design",
+    body: "Clean, responsive interfaces designed in Figma and Claude Design, then built as reusable, typed component libraries that keep web and mobile products consistent and easy to extend.",
   },
 ];
 
@@ -76,26 +73,16 @@ const skills: { group: string; items: string[] }[] = [
     items: ["OpenAI API", "Anthropic API", "LLM workflows"],
   },
   {
-    group: "Operations & logistics",
-    items: ["Procurement", "Supplier management", "Quotation comparison", "Delivery coordination", "Inventory management", "Documentation", "Field data collection", "Reporting"],
+    group: "Design",
+    items: ["Figma", "Claude Design", "UI/UX design", "Responsive design", "Design systems", "Component libraries"],
   },
   {
     group: "Tooling",
-    items: ["Claude Code", "Claude Design", "Cursor", "GitHub Copilot", "Jira (Agile/Scrum)", "Figma"],
+    items: ["Claude Code", "Cursor", "GitHub Copilot", "Jira (Agile/Scrum)"],
   },
 ];
 
 const experiences = [
-  {
-    period: "Jan 2024 – Aug 2026",
-    title: "Procurement, Supply Chain & Data Management · Arben",
-    bullets: [
-      "Managed procurement, supply chain, logistics and data activities for local and international organisations in Gaza throughout the emergency, owning the cycle from request through delivery.",
-      "Ran the full procurement cycle: processed purchase requests, sourced suppliers, compared quotations, and followed purchase orders through to delivery and confirmation.",
-      "Maintained procurement, inventory, fleet and asset trackers, ran data quality checks against source documents, and kept audit-ready records and stock reconciliations.",
-      "Collected field monitoring data and prepared regular activity reports, coordinating daily between suppliers, partner organisations and field teams under access, supply and connectivity constraints.",
-    ],
-  },
   {
     period: "Jan 2026 – Aug 2026",
     title: "Full Stack Developer (NestJS) · Taskly",
@@ -229,21 +216,17 @@ function HomePage({ onContact }: { onContact: () => void }) {
               color: "var(--text-78)",
             }}
           >
-            Palestinian Full Stack Developer based in Gaza, working across two
-            worlds: building software products with React, Next.js and Node.js,
-            and supporting humanitarian operations on the ground in
-            procurement, logistics and data management. Available for remote and
-            local opportunities.
+            Palestinian Full Stack Developer based in Gaza, building software
+            products with React, Next.js and Node.js, integrating AI into real
+            workflows, and designing interfaces people enjoy using. Available
+            for remote opportunities.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             <button type="button" onClick={onContact} className="btn btn-primary">
               Get in touch
             </button>
             <a href={RESUME_SOFTWARE} className="btn btn-secondary" download>
-              Software CV
-            </a>
-            <a href={RESUME_OPERATIONS} className="btn btn-secondary" download>
-              Operations CV
+              Download CV
             </a>
           </div>
         </div>
@@ -297,7 +280,7 @@ function HomePage({ onContact }: { onContact: () => void }) {
 }
 
 function AboutPage() {
-  const facts = ["Based in Gaza", "Arabic & English (fluent)", PHONE_DISPLAY];
+  const facts = ["Based in Gaza", "Arabic & English (fluent)", "Remote-ready"];
 
   return (
     <>
@@ -323,13 +306,12 @@ function AboutPage() {
         <div>
           <div className="eyebrow">About</div>
           <h1 className="page-title">
-            Full Stack Developer — software products &amp; humanitarian
-            operations
+            Full Stack Developer — software, AI &amp; product design
           </h1>
           <p className="lead">
-            I&apos;m a Palestinian Full Stack Developer based in Gaza, working
-            across two worlds: building software products and supporting
-            humanitarian operations on the ground.
+            I&apos;m a Palestinian Full Stack Developer based in Gaza, focused
+            on software, AI and design: building web and mobile products from
+            interface to infrastructure.
           </p>
           <p className="lead">
             I started learning web and mobile development in 2021, began
@@ -345,18 +327,14 @@ function AboutPage() {
             Code and Cursor daily to ship faster without compromising quality.
           </p>
           <p className="lead">
-            When the war began, my work expanded into humanitarian emergency
-            response. With local and international organisations in Gaza I
-            moved into operations, procurement, logistics and data management:
-            managing suppliers, comparing quotations, coordinating deliveries,
-            maintaining inventory and documentation, collecting field data and
-            preparing reports under extremely difficult conditions.
+            I care about design as much as code. I design screens in Figma and
+            Claude Design, build them as reusable, typed components, and pay
+            close attention to performance, data flow and navigation.
           </p>
           <p className="lead" style={{ margin: 0 }}>
-            I&apos;m looking for the right next step: a remote role in software
-            and AI-powered products, a local role with an international
-            organisation in Gaza, or any position where my technical and
-            operational experience can make a real difference. I&apos;m fully
+            I&apos;m looking for the right next step: a remote role building
+            software and AI-powered products with a team that values clean
+            code and thoughtful design. I&apos;m fully
             set up for remote work, with 24/7 solar-powered electricity, stable
             high-speed internet and a reliable workspace.
           </p>
@@ -436,10 +414,7 @@ function AboutPage() {
         </div>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
           <a href={RESUME_SOFTWARE} className="btn btn-secondary" download>
-            Software CV (PDF)
-          </a>
-          <a href={RESUME_OPERATIONS} className="btn btn-secondary" download>
-            Operations CV (PDF)
+            Download CV (PDF)
           </a>
         </div>
       </section>
@@ -532,7 +507,6 @@ function ContactPage() {
   const channels = [
     { label: "Book a call", value: "Schedule 30 minutes on Calendly", href: CALENDLY, external: true },
     { label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, external: false },
-    { label: "WhatsApp", value: PHONE_DISPLAY, href: WHATSAPP, external: true },
   ];
 
   return (
@@ -556,10 +530,8 @@ function ContactPage() {
             color: "var(--text-78)",
           }}
         >
-          Open to remote roles in software and AI-powered products, local roles
-          with international organisations in Gaza, and any position where
-          technical and operational experience can make a real difference.
-          Fully set up for remote work with 24/7 solar-powered electricity and
+          Open to remote roles in software engineering, AI-powered products
+          and product design, as well as freelance projects. Fully set up for remote work with 24/7 solar-powered electricity and
           stable high-speed internet, and payments handled through RemotePass.
         </p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
