@@ -41,12 +41,16 @@ const services = [
 
 const skills: { group: string; items: string[] }[] = [
   {
-    group: "Frontend",
-    items: ["React", "Next.js", "Angular", "React Native", "Expo", "TypeScript", "JavaScript", "Redux Toolkit", "React Query", "Tailwind CSS", "Material UI"],
+    group: "Web",
+    items: ["React", "Next.js", "Angular", "TypeScript", "JavaScript", "Redux Toolkit", "React Query", "Tailwind CSS", "Material UI", "Responsive & cross-browser"],
+  },
+  {
+    group: "Mobile",
+    items: ["React Native", "Expo", "iOS & Android", "Firebase", "Push notifications", "Real-time sync (WebSockets)", "RESTful API integration", "Native permissions & integrations"],
   },
   {
     group: "Backend & APIs",
-    items: ["Node.js", "NestJS", "Express.js", "Python (FastAPI)", "REST API design", "Modular architecture", "Dependency injection", "Auth & authorization", "Role-based access", "Secure sessions"],
+    items: ["Node.js", "NestJS", "Express.js", "Python (FastAPI)", "RESTful API design", "Modular architecture", "Dependency injection", "Auth & authorization", "Role-based access", "Secure sessions"],
   },
   {
     group: "Async & messaging",
@@ -58,7 +62,7 @@ const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "DevOps & cloud",
-    items: ["Docker", "GitHub Actions CI/CD", "AWS (S3, CloudFront)", "Linux", "DNS", "HTTPS/SSL", "Production troubleshooting"],
+    items: ["Docker", "GitHub Actions CI/CD", "Deployment automation", "Vercel", "AWS (S3, CloudFront)", "Linux", "DNS", "HTTPS/SSL", "Production troubleshooting"],
   },
   {
     group: "Testing & quality",
@@ -79,6 +83,14 @@ const skills: { group: string; items: string[] }[] = [
   {
     group: "Tooling",
     items: ["Claude Code", "Cursor", "GitHub Copilot", "Jira (Agile/Scrum)"],
+  },
+  {
+    group: "Business development",
+    items: ["Partnerships", "Lead generation & outreach", "Discovery calls", "Client relationships", "Go-to-market", "Product strategy", "Proposals & presentations"],
+  },
+  {
+    group: "Currently learning",
+    items: ["Bluetooth / BLE", "VoIP", "WebRTC"],
   },
 ];
 
@@ -130,8 +142,8 @@ const experiences = [
 
 const education = [
   {
-    period: "Sep 2020 – Jul 2024",
-    title: "B.Sc. Information Technology · Islamic University of Gaza",
+    period: "2021 – 2025",
+    title: "Bachelor's Degree in Information Technology · Islamic University of Gaza",
   },
 ];
 
