@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 const FULL_NAME = "Mohanad Kalloub";
 const EMAIL = "kalloubmohanad1@gmail.com";
@@ -11,7 +11,7 @@ const RESUME_SOFTWARE = "/Mohanad-Kalloub-CV.pdf";
 const HERO_PHOTO = "/images/01.png";
 const ABOUT_PHOTO = "/images/01.png";
 
-type Page = "home" | "about" | "contact";
+type Page = "home" | "about" | "projects" | "contact";
 
 const stats = [
   { value: "5+", label: "Years shipping production apps" },
@@ -46,7 +46,7 @@ const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "Mobile",
-    items: ["React Native", "Expo", "iOS & Android", "Firebase", "Push notifications", "Real-time sync (WebSockets)", "RESTful API integration", "Native permissions & integrations"],
+    items: ["React Native", "Expo", "iOS & Android", "Firebase", "Push notifications", "Real-time sync (WebSockets)", "RESTful API integration", "Native permissions & integrations", "Bluetooth / BLE", "VoIP", "WebRTC"],
   },
   {
     group: "Backend & APIs",
@@ -87,10 +87,6 @@ const skills: { group: string; items: string[] }[] = [
   {
     group: "Business development",
     items: ["Partnerships", "Lead generation & outreach", "Discovery calls", "Client relationships", "Go-to-market", "Product strategy", "Proposals & presentations"],
-  },
-  {
-    group: "Currently learning",
-    items: ["Bluetooth / BLE", "VoIP", "WebRTC"],
   },
 ];
 
@@ -144,6 +140,34 @@ const education = [
   {
     period: "2021 – 2025",
     title: "Bachelor's Degree in Information Technology · Islamic University of Gaza",
+  },
+];
+
+const projects = [
+  {
+    name: "Trading App",
+    tag: "Web + Mobile · Real-time",
+    body: "A trading app built end to end with live socket prices, stock detail charts and a watchlist. Built with Claude Code as my AI agent, with the full AI setup committed to the repo.",
+    stack: ["React Native", "React", "TypeScript", "WebSockets", "Claude Code"],
+    link: "https://github.com/Mohanadkalloub/trading-app",
+  },
+  {
+    name: "Be Home",
+    tag: "Mobile · Health",
+    body: "A health app that lets older people monitor their health from home while family and carers follow along, with live readings and alerts.",
+    stack: ["React Native", "Node.js", "WebSockets", "Firebase", "Redux Toolkit"],
+  },
+  {
+    name: "Taskly",
+    tag: "Web · SaaS",
+    body: "A task management platform with secure authentication, modular NestJS APIs and automated CI/CD deployment to a Dockerised production environment.",
+    stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Docker"],
+  },
+  {
+    name: "Dash.ps",
+    tag: "Web + Mobile · Payments",
+    body: "Admin and user dashboards plus a subscription checkout with multi-provider payments that increased successful transactions.",
+    stack: ["React", "React Native", "Stripe", "PayPal", "JawwalPay"],
   },
 ];
 
@@ -205,6 +229,10 @@ function HomePage({ onContact }: { onContact: () => void }) {
         }}
       >
         <div>
+          <div className="status-badge">
+            <span className="status-dot" aria-hidden="true" />
+            Available for remote work
+          </div>
           <div className="eyebrow" style={{ marginBottom: 18 }}>
             Full Stack Developer · React, Next.js, Node.js
           </div>
@@ -380,16 +408,12 @@ function AboutPage() {
               <div
                 style={{
                   display: "flex",
-                  gap: "6px 14px",
+                  gap: 8,
                   flexWrap: "wrap",
-                  lineHeight: 1.6,
                 }}
               >
                 {s.items.map((item) => (
-                  <span
-                    key={item}
-                    style={{ fontSize: 15, color: "var(--text-72)" }}
-                  >
+                  <span key={item} className="chip">
                     {item}
                   </span>
                 ))}
@@ -515,6 +539,62 @@ function AboutPage() {
   );
 }
 
+function ProjectsPage() {
+  return (
+    <section style={{ padding: "88px 0 72px" }}>
+      <div className="eyebrow">Projects</div>
+      <h1 className="page-title">Selected work</h1>
+      <p className="lead" style={{ maxWidth: "60ch", marginBottom: 40 }}>
+        Web, mobile and AI-powered products I&apos;ve built end to end, from
+        data model and APIs to the interface.
+      </p>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
+          gap: 24,
+        }}
+      >
+        {projects.map((pr) => (
+          <article key={pr.name} className="card card-hover" style={{ padding: 26, display: "flex", flexDirection: "column", gap: 14 }}>
+            <div className="card-kicker" style={{ margin: 0 }}>{pr.tag}</div>
+            <h3 className="card-title" style={{ margin: 0 }}>{pr.name}</h3>
+            <p className="card-body">{pr.body}</p>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {pr.stack.map((t) => (
+                <span key={t} className="chip">{t}</span>
+              ))}
+            </div>
+            {pr.link && (
+              <a href={pr.link} target="_blank" rel="noopener noreferrer" style={{ marginTop: "auto", fontSize: 14 }}>
+                View on GitHub →
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CopyEmailButton() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+  return (
+    <button type="button" onClick={copy} className="btn btn-primary">
+      {copied ? "Email copied ✓" : "Copy email"}
+    </button>
+  );
+}
+
 function ContactPage() {
   const channels = [
     { label: "Book a call", value: "Schedule 30 minutes on Calendly", href: CALENDLY, external: true },
@@ -547,6 +627,7 @@ function ContactPage() {
           stable high-speed internet, and payments handled through RemotePass.
         </p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <CopyEmailButton />
           <a
             href={GITHUB}
             target="_blank"
@@ -606,6 +687,28 @@ function ContactPage() {
 
 export default function Home() {
   const [page, setPage] = useState<Page>("home");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem("theme");
+    } catch {}
+    const initial =
+      saved === "dark" || saved === "light"
+        ? saved
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+    setTheme(initial);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("theme", theme);
+    } catch {}
+  }, [theme]);
 
   const go = (next: Page) => () => {
     setPage(next);
@@ -615,6 +718,7 @@ export default function Home() {
   const tabs: { id: Page; label: string }[] = [
     { id: "home", label: "Home" },
     { id: "about", label: "About" },
+    { id: "projects", label: "Projects" },
     { id: "contact", label: "Contact" },
   ];
 
@@ -644,6 +748,14 @@ export default function Home() {
                 {t.label}
               </button>
             ))}
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {theme === "dark" ? "☀" : "☾"}
+            </button>
           </nav>
         </div>
       </header>
@@ -654,6 +766,7 @@ export default function Home() {
       >
         {page === "home" && <HomePage onContact={go("contact")} />}
         {page === "about" && <AboutPage />}
+        {page === "projects" && <ProjectsPage />}
         {page === "contact" && <ContactPage />}
       </main>
 
