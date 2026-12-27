@@ -7,7 +7,6 @@ const EMAIL = "kalloubmohanad1@gmail.com";
 const CALENDLY = "https://calendly.com/mohanadkalloub";
 const GITHUB = "https://github.com/Mohanadkalloub";
 const LINKEDIN = "https://www.linkedin.com/in/mohanadkalloub/";
-const RESUME_SOFTWARE = "/Mohanad-Kalloub-CV.pdf";
 const HERO_PHOTO = "/images/01.png";
 const ABOUT_PHOTO = "/images/01.png";
 
@@ -265,9 +264,6 @@ function HomePage({ onContact }: { onContact: () => void }) {
             <button type="button" onClick={onContact} className="btn btn-primary">
               Get in touch
             </button>
-            <a href={RESUME_SOFTWARE} className="btn btn-secondary" download>
-              Download CV
-            </a>
           </div>
         </div>
         <div
@@ -447,11 +443,6 @@ function AboutPage() {
               </div>
             </div>
           ))}
-        </div>
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
-          <a href={RESUME_SOFTWARE} className="btn btn-secondary" download>
-            Download CV (PDF)
-          </a>
         </div>
       </section>
 
