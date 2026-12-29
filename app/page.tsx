@@ -142,13 +142,33 @@ const education = [
   },
 ];
 
-const projects = [
+type Project = {
+  name: string;
+  tag: string;
+  body: string;
+  stack: string[];
+  /** Live demo. */
+  live?: string;
+  /** Source code. */
+  code?: string;
+};
+
+const projects: Project[] = [
+  {
+    name: "Budgetly",
+    tag: "Web + Mobile · Personal finance",
+    body: "A bilingual (English/Arabic) finance tracker: income and expenses by category, monthly budgets, savings goals and reports. Full right-to-left layout, light/dark themes, and data that stays on the device. Built with Claude Code, with tests and CI.",
+    stack: ["Next.js", "React Native", "TypeScript", "Zustand", "Claude Code"],
+    live: "https://budgetly-olive.vercel.app/",
+    code: "https://github.com/Mohanadkalloub/budgetly",
+  },
   {
     name: "Trading App",
     tag: "Web + Mobile · Real-time",
     body: "A trading app built end to end with live socket prices, stock detail charts and a watchlist. Built with Claude Code as my AI agent, with the full AI setup committed to the repo.",
     stack: ["React Native", "React", "TypeScript", "WebSockets", "Claude Code"],
-    link: "https://github.com/Mohanadkalloub/trading-app",
+    live: "https://trading-app-gilt-pi.vercel.app/",
+    code: "https://github.com/Mohanadkalloub/trading-app",
   },
   {
     name: "Be Home",
@@ -556,10 +576,19 @@ function ProjectsPage() {
                 <span key={t} className="chip">{t}</span>
               ))}
             </div>
-            {pr.link && (
-              <a href={pr.link} target="_blank" rel="noopener noreferrer" style={{ marginTop: "auto", fontSize: 14 }}>
-                View on GitHub →
-              </a>
+            {(pr.live || pr.code) && (
+              <div style={{ marginTop: "auto", display: "flex", gap: 18, flexWrap: "wrap", fontSize: 14 }}>
+                {pr.live && (
+                  <a href={pr.live} target="_blank" rel="noopener noreferrer">
+                    Live demo →
+                  </a>
+                )}
+                {pr.code && (
+                  <a href={pr.code} target="_blank" rel="noopener noreferrer">
+                    View code →
+                  </a>
+                )}
+              </div>
             )}
           </article>
         ))}
